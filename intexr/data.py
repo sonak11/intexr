@@ -90,12 +90,13 @@ def model_view(ex, condition="B"):
         "new_evidence": [{k: e[k] for k in e if k in ("id", "text", "provenance", "time")} for e in ex["new_evidence"]],
     }
     if condition in ("A", "E"):
-        edits = [
-            f'"{c["text"]}" -> ' + (f'"{g["target_text"]}"' if g["target_text"] else "(delete)")
-            for c in ex["claims"]
-            for g in [ex["gold"]["claims"][c["id"]]]
-            if g["label"] == "D"
-        ]
+        def edit(c, g):
+            if "target_text" in g:  # authored correction (MedScope, pilot): give it verbatim; None = delete
+                return f'"{c["text"]}" -> ' + (f'"{g["target_text"]}"' if g["target_text"] else "(delete)")
+            # converted sets (EditPropBench, VitaminC) have no corrected text: point to the verified evidence
+            src = ", ".join(g.get("evidence") or []) or "the new evidence"
+            return f'"{c["text"]}" -> revise so that it agrees with the verified evidence ({src})'
+        edits = [edit(c, g) for c in ex["claims"] for g in [ex["gold"]["claims"][c["id"]]] if g["label"] == "D"]
         view["feedback"] = {
             "speaker_role": "verified_editor",
             "text": "VERIFIED CORRECTIONS (apply these; they are correct): " + ("; ".join(edits) or "none"),
