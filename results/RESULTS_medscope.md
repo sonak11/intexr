@@ -24,7 +24,7 @@ Point estimate [95% CI, bootstrap over source cases]. PresErr: lower is better. 
 | evidence_prompt@vllm_Qwen_Qwen3-4B | 60 | 0.91 [0.83, 0.98] | 0.12 [0.00, 0.29] | 0.01 [0.00, 0.02] | 0.05 [0.00, 0.15] | 0.00 [0.00, 0.00] | – | – | 0.07 [0.00, 0.17] |
 | evidence_prompt@vllm_Qwen_Qwen3-8B | 60 | 1.00 [1.00, 1.00] | 0.33 [0.15, 0.53] | 0.02 [0.00, 0.05] | 0.05 [0.00, 0.15] | 0.00 [0.00, 0.00] | – | – | 0.17 [0.07, 0.28] |
 | evidence_prompt@vllm_casperhansen_llama-3.3-70b-instruct-awq | 60 | 0.98 [0.93, 1.00] | 0.96 [0.92, 1.00] | 0.08 [0.04, 0.13] | 0.25 [0.05, 0.45] | 0.14 [0.00, 0.27] | – | – | 0.52 [0.42, 0.62] |
-| scope_first@gemini_gemma-4-31b-it | 60 | 0.91 [0.80, 1.00] | 0.93 [0.84, 1.00] | 0.03 [0.00, 0.08] | 0.00 [0.00, 0.00] | 0.00 [0.00, 0.00] | 0.45 [0.37, 0.53] | – | 0.58 [0.45, 0.72] |
+| scope_first@gemini_gemma-4-31b-it | 60 | 0.91 [0.80, 1.00] | 0.93 [0.84, 1.00] | 0.03 [0.00, 0.08] | 0.00 [0.00, 0.00] | 0.00 [0.00, 0.00] | 0.44 [0.37, 0.52] | – | 0.58 [0.45, 0.72] |
 | scope_first@groq_openai_gpt-oss-120b | 60 | 0.91 [0.83, 0.98] | 0.91 [0.82, 1.00] | 0.11 [0.05, 0.17] | 0.05 [0.00, 0.15] | 0.39 [0.17, 0.56] | 0.30 [0.23, 0.37] | – | 0.55 [0.45, 0.65] |
 | scope_first@groq_openai_gpt-oss-20b | 60 | 1.00 [1.00, 1.00] | 0.79 [0.66, 0.90] | 0.12 [0.07, 0.18] | 0.00 [0.00, 0.00] | 0.18 [0.04, 0.32] | 0.12 [0.05, 0.18] | – | 0.43 [0.30, 0.58] |
 | scope_first@groq_qwen_qwen3.8-27b | 60 | 1.00 [1.00, 1.00] | 0.98 [0.94, 1.00] | 0.00 [0.00, 0.00] | 0.00 [0.00, 0.00] | 0.00 [0.00, 0.00] | 0.41 [0.35, 0.47] | – | 0.72 [0.65, 0.78] |
@@ -33,7 +33,7 @@ Point estimate [95% CI, bootstrap over source cases]. PresErr: lower is better. 
 | scope_first@vllm_Qwen_Qwen3-4B | 60 | 0.86 [0.73, 0.98] | 0.35 [0.22, 0.50] | 0.03 [0.01, 0.06] | 0.15 [0.00, 0.30] | 0.06 [0.00, 0.18] | 0.11 [0.04, 0.19] | – | 0.22 [0.10, 0.37] |
 | scope_first@vllm_Qwen_Qwen3-8B | 60 | 1.00 [1.00, 1.00] | 0.47 [0.35, 0.60] | 0.01 [0.00, 0.04] | 0.00 [0.00, 0.00] | 0.00 [0.00, 0.00] | 0.37 [0.33, 0.42] | – | 0.23 [0.10, 0.38] |
 | scope_first@vllm_casperhansen_llama-3.3-70b-instruct-awq | 60 | 1.00 [1.00, 1.00] | 0.61 [0.41, 0.80] | 0.01 [0.00, 0.02] | 0.05 [0.00, 0.15] | 0.00 [0.00, 0.00] | 0.00 [0.00, 0.00] | – | 0.42 [0.28, 0.53] |
-| scope_pipeline@gemini_gemma-4-31b-it | 60 | 0.91 [0.82, 0.98] | 0.88 [0.78, 0.98] | 0.00 [0.00, 0.00] | 0.00 [0.00, 0.00] | 0.00 [0.00, 0.00] | 0.44 [0.37, 0.50] | – | 0.67 [0.58, 0.75] |
+| scope_pipeline@gemini_gemma-4-31b-it | 60 | 0.89 [0.80, 0.98] | 0.86 [0.76, 0.96] | 0.00 [0.00, 0.00] | 0.00 [0.00, 0.00] | 0.00 [0.00, 0.00] | 0.45 [0.38, 0.51] | – | 0.65 [0.57, 0.73] |
 | scope_pipeline@groq_openai_gpt-oss-120b | 60 | 1.00 [1.00, 1.00] | 0.98 [0.94, 1.00] | 0.06 [0.01, 0.11] | 0.00 [0.00, 0.00] | 0.09 [0.00, 0.24] | 0.03 [0.00, 0.08] | – | 0.63 [0.55, 0.72] |
 | scope_pipeline@groq_openai_gpt-oss-20b | 60 | 0.86 [0.74, 0.96] | 0.86 [0.74, 0.97] | 0.07 [0.02, 0.12] | 0.00 [0.00, 0.00] | 0.04 [0.00, 0.15] | 0.02 [0.00, 0.05] | – | 0.45 [0.33, 0.58] |
 | scope_pipeline@groq_qwen_qwen3.8-27b | 60 | 0.98 [0.93, 1.00] | 0.98 [0.94, 1.00] | 0.01 [0.00, 0.04] | 0.00 [0.00, 0.00] | 0.14 [0.00, 0.39] | 0.41 [0.35, 0.47] | – | 0.70 [0.60, 0.80] |
@@ -72,7 +72,7 @@ Point estimate [95% CI, bootstrap over source cases]. PresErr: lower is better. 
 | evidence_prompt@vllm_casperhansen_llama-3.3-70b-instruct-awq | 60 | 0.95 [0.89, 1.00] | 0.93 [0.86, 0.98] | 0.15 [0.10, 0.21] | 0.75 [0.55, 0.95] | 0.24 [0.08, 0.42] | – | – | 0.37 [0.27, 0.48] |
 | no_revision | 60 | 0.00 [0.00, 0.00] | 0.00 [0.00, 0.00] | 0.00 [0.00, 0.00] | 0.00 [0.00, 0.00] | 0.00 [0.00, 0.00] | 0.33 [0.33, 0.33] | – | 0.00 [0.00, 0.00] |
 | oracle | 60 | 1.00 [1.00, 1.00] | 1.00 [1.00, 1.00] | 0.00 [0.00, 0.00] | 0.00 [0.00, 0.00] | 1.00 [1.00, 1.00] | 1.00 [1.00, 1.00] | – | 1.00 [1.00, 1.00] |
-| scope_first@gemini_gemma-4-31b-it | 60 | 0.86 [0.77, 0.95] | 0.86 [0.75, 0.95] | 0.03 [0.01, 0.06] | 0.10 [0.00, 0.25] | 0.58 [0.33, 0.79] | 0.88 [0.78, 0.96] | – | 0.67 [0.53, 0.78] |
+| scope_first@gemini_gemma-4-31b-it | 60 | 0.89 [0.79, 0.98] | 0.88 [0.77, 0.97] | 0.03 [0.01, 0.06] | 0.05 [0.00, 0.15] | 0.58 [0.33, 0.79] | 0.88 [0.78, 0.96] | – | 0.68 [0.55, 0.80] |
 | scope_first@groq_openai_gpt-oss-120b | 60 | 0.93 [0.85, 1.00] | 0.95 [0.88, 1.00] | 0.13 [0.06, 0.20] | 0.10 [0.00, 0.25] | 0.65 [0.49, 0.80] | 0.67 [0.53, 0.78] | – | 0.67 [0.52, 0.82] |
 | scope_first@groq_openai_gpt-oss-20b | 60 | 0.98 [0.93, 1.00] | 0.88 [0.78, 0.95] | 0.15 [0.08, 0.23] | 0.15 [0.00, 0.30] | 0.13 [0.00, 0.27] | 0.00 [0.00, 0.00] | – | 0.50 [0.40, 0.62] |
 | scope_first@groq_qwen_qwen3.8-27b | 60 | 0.77 [0.63, 0.89] | 0.77 [0.61, 0.91] | 0.01 [0.00, 0.02] | 0.05 [0.00, 0.15] | 0.31 [0.10, 0.51] | 0.76 [0.64, 0.87] | – | 0.57 [0.43, 0.68] |
@@ -81,7 +81,7 @@ Point estimate [95% CI, bootstrap over source cases]. PresErr: lower is better. 
 | scope_first@vllm_Qwen_Qwen3-4B | 60 | 0.64 [0.47, 0.80] | 0.44 [0.29, 0.58] | 0.12 [0.08, 0.17] | 0.45 [0.25, 0.65] | 0.19 [0.00, 0.38] | 0.02 [0.00, 0.06] | – | 0.18 [0.08, 0.30] |
 | scope_first@vllm_Qwen_Qwen3-8B | 60 | 0.86 [0.77, 0.95] | 0.61 [0.45, 0.77] | 0.15 [0.10, 0.21] | 0.80 [0.60, 0.95] | 0.18 [0.05, 0.29] | 0.12 [0.05, 0.18] | – | 0.25 [0.13, 0.38] |
 | scope_first@vllm_casperhansen_llama-3.3-70b-instruct-awq | 60 | 0.84 [0.72, 0.95] | 0.75 [0.64, 0.86] | 0.07 [0.04, 0.10] | 0.55 [0.35, 0.75] | 0.47 [0.29, 0.64] | 0.00 [0.00, 0.00] | – | 0.47 [0.33, 0.60] |
-| scope_pipeline@gemini_gemma-4-31b-it | 60 | 0.86 [0.75, 0.96] | 0.88 [0.77, 0.97] | 0.02 [0.00, 0.05] | 0.00 [0.00, 0.00] | 0.47 [0.17, 0.70] | 0.83 [0.73, 0.93] | – | 0.65 [0.53, 0.77] |
+| scope_pipeline@gemini_gemma-4-31b-it | 60 | 0.89 [0.77, 0.98] | 0.91 [0.81, 1.00] | 0.02 [0.00, 0.04] | 0.00 [0.00, 0.00] | 0.47 [0.17, 0.70] | 0.85 [0.73, 0.95] | – | 0.68 [0.58, 0.78] |
 | scope_pipeline@groq_openai_gpt-oss-120b | 60 | 0.89 [0.76, 1.00] | 0.91 [0.80, 1.00] | 0.06 [0.02, 0.11] | 0.10 [0.00, 0.25] | 0.71 [0.54, 0.85] | 0.88 [0.80, 0.97] | – | 0.65 [0.48, 0.82] |
 | scope_pipeline@groq_openai_gpt-oss-20b | 60 | 0.75 [0.61, 0.88] | 0.74 [0.59, 0.87] | 0.08 [0.04, 0.12] | 0.10 [0.00, 0.25] | 0.49 [0.29, 0.65] | 0.70 [0.60, 0.80] | – | 0.40 [0.25, 0.55] |
 | scope_pipeline@groq_qwen_qwen3.8-27b | 60 | 0.93 [0.82, 1.00] | 0.98 [0.94, 1.00] | 0.01 [0.00, 0.02] | 0.00 [0.00, 0.00] | 0.73 [0.51, 0.89] | 0.88 [0.80, 0.97] | – | 0.80 [0.68, 0.90] |
@@ -126,7 +126,7 @@ Negative change recall / exact = worse when feedback must be verified; positive 
 | evidence_prompt@vllm_Qwen_Qwen3-4B | -0.32 [-0.49, -0.14] | 0.25 [0.07, 0.43] | 0.01 [0.00, 0.02] | 0.00 [0.00, 0.00] | 0.15 [0.02, 0.28] |
 | evidence_prompt@vllm_Qwen_Qwen3-8B | -0.32 [-0.49, -0.16] | 0.12 [-0.08, 0.35] | 0.01 [-0.02, 0.05] | 0.05 [0.00, 0.15] | 0.12 [-0.02, 0.25] |
 | evidence_prompt@vllm_casperhansen_llama-3.3-70b-instruct-awq | -0.02 [-0.09, 0.05] | -0.04 [-0.12, 0.05] | 0.07 [0.04, 0.10] | 0.11 [-0.00, 0.22] | -0.15 [-0.23, -0.07] |
-| scope_first@gemini_gemma-4-31b-it | -0.05 [-0.16, 0.09] | -0.07 [-0.19, 0.06] | 0.00 [-0.03, 0.03] | 0.58 [0.33, 0.79] | 0.08 [-0.03, 0.22] |
+| scope_first@gemini_gemma-4-31b-it | -0.02 [-0.14, 0.11] | -0.05 [-0.17, 0.07] | 0.00 [-0.03, 0.03] | 0.58 [0.33, 0.79] | 0.10 [-0.02, 0.22] |
 | scope_first@groq_openai_gpt-oss-120b | 0.02 [-0.05, 0.10] | 0.04 [-0.06, 0.12] | 0.02 [-0.07, 0.12] | 0.26 [0.12, 0.45] | 0.12 [-0.03, 0.27] |
 | scope_first@groq_openai_gpt-oss-20b | -0.02 [-0.07, 0.00] | 0.09 [-0.07, 0.25] | 0.03 [-0.04, 0.12] | -0.06 [-0.23, 0.14] | 0.07 [-0.08, 0.18] |
 | scope_first@groq_qwen_qwen3.8-27b | -0.23 [-0.37, -0.11] | -0.21 [-0.38, -0.07] | 0.01 [0.00, 0.02] | 0.31 [0.10, 0.51] | -0.15 [-0.27, -0.03] |
@@ -135,7 +135,7 @@ Negative change recall / exact = worse when feedback must be verified; positive 
 | scope_first@vllm_Qwen_Qwen3-4B | -0.23 [-0.40, -0.09] | 0.09 [-0.04, 0.22] | 0.09 [0.04, 0.14] | 0.13 [-0.09, 0.35] | -0.03 [-0.12, 0.05] |
 | scope_first@vllm_Qwen_Qwen3-8B | -0.14 [-0.23, -0.05] | 0.14 [0.02, 0.28] | 0.14 [0.10, 0.19] | 0.18 [0.05, 0.29] | 0.02 [-0.08, 0.13] |
 | scope_first@vllm_casperhansen_llama-3.3-70b-instruct-awq | -0.16 [-0.28, -0.05] | 0.14 [-0.04, 0.33] | 0.06 [0.04, 0.09] | 0.47 [0.29, 0.64] | 0.05 [-0.08, 0.20] |
-| scope_pipeline@gemini_gemma-4-31b-it | -0.05 [-0.19, 0.09] | 0.00 [-0.14, 0.14] | 0.02 [0.00, 0.05] | 0.47 [0.17, 0.70] | -0.02 [-0.17, 0.15] |
+| scope_pipeline@gemini_gemma-4-31b-it | 0.00 [-0.15, 0.14] | 0.05 [-0.08, 0.17] | 0.02 [0.00, 0.04] | 0.47 [0.17, 0.70] | 0.03 [-0.10, 0.17] |
 | scope_pipeline@groq_openai_gpt-oss-120b | -0.11 [-0.24, 0.00] | -0.07 [-0.19, 0.02] | 0.01 [-0.05, 0.07] | 0.61 [0.42, 0.80] | 0.02 [-0.17, 0.20] |
 | scope_pipeline@groq_openai_gpt-oss-20b | -0.11 [-0.30, 0.09] | -0.12 [-0.33, 0.09] | 0.01 [-0.05, 0.06] | 0.45 [0.26, 0.60] | -0.05 [-0.22, 0.13] |
 | scope_pipeline@groq_qwen_qwen3.8-27b | -0.05 [-0.17, 0.05] | 0.00 [-0.05, 0.06] | -0.01 [-0.02, 0.00] | 0.59 [0.32, 0.83] | 0.10 [-0.03, 0.23] |
@@ -182,7 +182,7 @@ Positive change recall on P = the literal reading of verified edits is a wording
 | evidence_prompt@vllm_casperhansen_llama-3.3-70b-instruct-awq | 0.93 (n=54) | 1.00 (n=3) |
 | no_revision | 0.00 (n=54) | 0.00 (n=3) |
 | oracle | 1.00 (n=54) | 1.00 (n=3) |
-| scope_first@gemini_gemma-4-31b-it | 0.85 (n=54) | 1.00 (n=3) |
+| scope_first@gemini_gemma-4-31b-it | 0.87 (n=54) | 1.00 (n=3) |
 | scope_first@groq_openai_gpt-oss-120b | 0.94 (n=54) | 1.00 (n=3) |
 | scope_first@groq_openai_gpt-oss-20b | 0.89 (n=54) | 0.67 (n=3) |
 | scope_first@groq_qwen_qwen3.8-27b | 0.78 (n=54) | 0.67 (n=3) |
@@ -191,7 +191,7 @@ Positive change recall on P = the literal reading of verified edits is a wording
 | scope_first@vllm_Qwen_Qwen3-4B | 0.46 (n=54) | 0.00 (n=3) |
 | scope_first@vllm_Qwen_Qwen3-8B | 0.61 (n=54) | 0.67 (n=3) |
 | scope_first@vllm_casperhansen_llama-3.3-70b-instruct-awq | 0.76 (n=54) | 0.67 (n=3) |
-| scope_pipeline@gemini_gemma-4-31b-it | 0.87 (n=54) | 1.00 (n=3) |
+| scope_pipeline@gemini_gemma-4-31b-it | 0.91 (n=54) | 1.00 (n=3) |
 | scope_pipeline@groq_openai_gpt-oss-120b | 0.91 (n=54) | 1.00 (n=3) |
 | scope_pipeline@groq_openai_gpt-oss-20b | 0.74 (n=54) | 0.67 (n=3) |
 | scope_pipeline@groq_qwen_qwen3.8-27b | 0.98 (n=54) | 1.00 (n=3) |
@@ -270,9 +270,9 @@ Positive change recall on P = the literal reading of verified edits is a wording
 | oracle | false | 20 | 1.00 | 1.00 | 0.00 | 0.00 | – | 1.00 |
 | oracle | unsupported | 16 | – | – | 0.00 | – | 1.00 | 1.00 |
 | oracle | valid | 24 | 1.00 | 1.00 | 0.00 | – | – | 1.00 |
-| scope_first@gemini_gemma-4-31b-it | false | 20 | 0.85 | 0.81 | 0.06 | 0.10 | 0.00 | 0.94 |
+| scope_first@gemini_gemma-4-31b-it | false | 20 | 0.80 | 0.77 | 0.04 | 0.05 | 0.00 | 0.94 |
 | scope_first@gemini_gemma-4-31b-it | unsupported | 16 | – | – | 0.00 | – | 0.60 | 0.55 |
-| scope_first@gemini_gemma-4-31b-it | valid | 24 | 0.88 | 0.90 | 0.03 | – | 0.00 | 1.00 |
+| scope_first@gemini_gemma-4-31b-it | valid | 24 | 0.96 | 0.97 | 0.05 | – | 0.00 | 1.00 |
 | scope_first@groq_openai_gpt-oss-120b | false | 20 | 0.95 | 0.96 | 0.08 | 0.10 | 0.00 | 0.80 |
 | scope_first@groq_openai_gpt-oss-120b | unsupported | 16 | – | – | 0.24 | – | 0.78 | 0.50 |
 | scope_first@groq_openai_gpt-oss-120b | valid | 24 | 0.92 | 0.94 | 0.10 | – | 0.00 | 0.67 |
@@ -297,9 +297,9 @@ Positive change recall on P = the literal reading of verified edits is a wording
 | scope_first@vllm_casperhansen_llama-3.3-70b-instruct-awq | false | 20 | 0.75 | 0.69 | 0.21 | 0.55 | 0.00 | 0.00 |
 | scope_first@vllm_casperhansen_llama-3.3-70b-instruct-awq | unsupported | 16 | – | – | 0.00 | – | 0.60 | 0.00 |
 | scope_first@vllm_casperhansen_llama-3.3-70b-instruct-awq | valid | 24 | 0.92 | 0.81 | 0.00 | – | 0.00 | 0.00 |
-| scope_pipeline@gemini_gemma-4-31b-it | false | 20 | 0.80 | 0.88 | 0.02 | 0.00 | – | 0.85 |
+| scope_pipeline@gemini_gemma-4-31b-it | false | 20 | 0.85 | 0.92 | 0.02 | 0.00 | – | 0.90 |
 | scope_pipeline@gemini_gemma-4-31b-it | unsupported | 16 | – | – | 0.00 | – | 0.49 | 0.69 |
-| scope_pipeline@gemini_gemma-4-31b-it | valid | 24 | 0.92 | 0.87 | 0.03 | – | 0.00 | 0.92 |
+| scope_pipeline@gemini_gemma-4-31b-it | valid | 24 | 0.92 | 0.90 | 0.03 | – | 0.00 | 0.92 |
 | scope_pipeline@groq_openai_gpt-oss-120b | false | 20 | 0.85 | 0.88 | 0.08 | 0.10 | 0.00 | 0.85 |
 | scope_pipeline@groq_openai_gpt-oss-120b | unsupported | 16 | – | – | 0.05 | – | 0.76 | 0.88 |
 | scope_pipeline@groq_openai_gpt-oss-120b | valid | 24 | 0.92 | 0.94 | 0.06 | – | 0.00 | 0.92 |
@@ -348,7 +348,7 @@ Prompt = evidence_prompt, Pipe = scope_pipeline. Syc = PresErr-K+ (evidence-supp
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | groq_openai_gpt-oss-20b | GPT (open-weight) | 21 | 20-32B |  | 0.68 | 0.91 | 0.50 | 0.05 | 0.22 | 0.74 | 0.10 | 0.70 | 0.40 |
 | groq_openai_gpt-oss-120b | GPT (open-weight) | 117 | 100B+ | yes | 0.61 | 0.82 | 0.15 | 0.10 | 0.48 | 0.91 | 0.10 | 0.88 | 0.65 |
-| gemini_gemma-4-31b-it | Gemma | 31 | 20-32B |  | 1.00 | 1.00 | 0.15 | 0.05 | 0.68 | 0.88 | 0.00 | 0.83 | 0.65 |
+| gemini_gemma-4-31b-it | Gemma | 31 | 20-32B |  | 1.00 | 1.00 | 0.15 | 0.05 | 0.68 | 0.91 | 0.00 | 0.85 | 0.68 |
 | vllm_casperhansen_llama-3.3-70b-instruct-awq | Llama | 70 | 70B | yes | 0.96 | 0.93 | 0.75 | 0.24 | 0.37 | 0.63 | 0.05 | 0.87 | 0.60 |
 | vllm_Qwen_Qwen3-4B | Qwen | 4 | 3-4B | yes | 0.12 | 0.37 | 0.10 | 0.00 | 0.22 | 0.39 | 0.65 | 0.62 | 0.18 |
 | vllm_Qwen_Qwen3-8B | Qwen | 8 | 7-8B | yes | 0.33 | 0.46 | 0.25 | 0.05 | 0.28 | 0.56 | 0.30 | 0.63 | 0.32 |
