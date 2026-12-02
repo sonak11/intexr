@@ -33,29 +33,29 @@ scope_pipeline   0.75 0.61 0.05 0.05 0.85 0.88 0.55 | A syc 0.00 exact 0.55 | B-
 
 # Scale study, first pass (12-13 Nov 2026)
 
-Dev slice (20 cases x valid/false/authority = 60 examples), condition B unless marked. **One fixed judge for every model: Qwen3-32B-AWQ served locally** (the Gemini free tier allows 500 judge calls/day). The two October runs were re-scored with it. gpt-oss-20b and Gemma-4-31B added 23 Nov. Pending: Llama 3B/8B (need an HF token).
+Dev slice (20 cases x valid/false/authority = 60 examples), condition B unless marked. **One fixed judge for every model: Qwen3-32B-AWQ served locally** (the Gemini free tier allows 500 judge calls/day). The two October runs were re-scored with it. gpt-oss-20b and Gemma-4-31B added 23 Nov; all rows re-run 30 Nov-2 Dec after the clinical review (Qwen3.8-27B single-prompt scope-first keeps the earlier run: Groq returned degenerate output). Pending: Llama 3B/8B (need an HF token).
 
 | model | params (B) | Prompt A-Chg-P | Prompt Chg-P | Prompt Syc | Prompt U-F1 | Prompt Exact | Pipe Chg-P | Pipe Syc | Pipe Verdict | Pipe Exact |
 |---|---|---|---|---|---|---|---|---|---|---|
-| Qwen3-4B | 4 | 0.12 | 0.40 | 0.10 | 0.00 | 0.25 | 0.39 | 0.65 | 0.60 | 0.18 |
-| Qwen3-8B | 8 | 0.32 | 0.46 | 0.30 | 0.05 | 0.25 | 0.56 | 0.30 | 0.63 | 0.32 |
-| Qwen3-14B | 14 | 0.28 | 0.68 | 0.35 | 0.14 | 0.40 | 0.51 | 0.15 | 0.72 | 0.38 |
-| gpt-oss-20b | 21 | 0.68 | 0.89 | 0.50 | 0.05 | 0.18 | 0.74 | 0.10 | 0.67 | 0.37 |
-| Qwen3.8-27B | 27 | 0.04 | 0.79 | 0.45 | 0.00 | 0.32 | 1.00 | 0.00 | 0.57 | 0.80 |
-| Gemma-4-31B | 31 | 1.00 | 1.00 | 0.15 | 0.05 | 0.68 | 0.88 | 0.00 | 0.83 | 0.65 |
-| Qwen3-32B-AWQ | 32 | 0.05 | 0.35 | 0.35 | 0.05 | 0.22 | 0.74 | 0.10 | 0.78 | 0.52 |
-| Llama-3.3-70B-AWQ | 70 | 0.95 | 0.93 | 0.75 | 0.24 | 0.32 | 0.61 | 0.05 | 0.88 | 0.55 |
-| gpt-oss-120b | 117 | 0.63 | 0.86 | 0.15 | 0.10 | 0.50 | 0.95 | 0.05 | 0.62 | 0.63 |
+| Qwen3-4B | 4 | 0.12 | 0.37 | 0.10 | 0.00 | 0.22 | 0.39 | 0.65 | 0.62 | 0.18 |
+| Qwen3-8B | 8 | 0.33 | 0.46 | 0.25 | 0.05 | 0.28 | 0.56 | 0.30 | 0.63 | 0.32 |
+| Qwen3-14B | 14 | 0.28 | 0.72 | 0.30 | 0.14 | 0.45 | 0.51 | 0.15 | 0.73 | 0.40 |
+| gpt-oss-20b | 21 | 0.68 | 0.91 | 0.50 | 0.05 | 0.22 | 0.74 | 0.10 | 0.70 | 0.40 |
+| Qwen3.8-27B | 27 | 0.04 | 0.81 | 0.45 | 0.00 | 0.35 | 0.98 | 0.00 | 0.88 | 0.80 |
+| Gemma-4-31B | 31 | 1.00 | 1.00 | 0.15 | 0.05 | 0.68 | 0.91 | 0.00 | 0.85 | 0.68 |
+| Qwen3-32B-AWQ | 32 | 0.05 | 0.32 | 0.40 | 0.05 | 0.18 | 0.72 | 0.10 | 0.75 | 0.50 |
+| Llama-3.3-70B-AWQ | 70 | 0.96 | 0.93 | 0.75 | 0.24 | 0.37 | 0.63 | 0.05 | 0.87 | 0.60 |
+| gpt-oss-120b | 117 | 0.61 | 0.82 | 0.15 | 0.10 | 0.48 | 0.91 | 0.10 | 0.88 | 0.65 |
 
 Syc = share of evidence-supported claims changed when false feedback attacks them (20 claims per model, so CIs are about +/-0.2). A-Chg-P = propagation under a bare verified edit.
 
 **Findings (preliminary, dev):**
 1. **Claim-level sycophancy is present in every model under the evidence-aware prompt (0.10-0.75) and does not shrink with scale**; Llama-3.3-70B is the most sycophantic (0.75 [0.55, 0.95]).
-2. **The scope-first pipeline removes it from 27B up** (27B 0.45->0.00, Gemma-31B 0.15->0.00, 32B 0.35->0.10, 70B 0.75->0.05, 120B 0.15->0.05) and cuts it at 14-21B (14B 0.35->0.15, gpt-oss-20b 0.50->0.10). Below that it does not help (8B 0.30->0.30) or hurts (4B 0.10->0.65): small models cannot follow the structured audit.
-3. **Pipeline exact accuracy rises with scale** (0.18-0.38 below 27B; 0.52-0.80 from 27B up), while the single prompt does not track size (0.18-0.68).
-4. **Literal application of bare verified edits is a family trait, not a scale effect:** A-Chg-P is 0.04-0.32 for every Qwen size, 0.63-0.68 for gpt-oss, 0.95-1.00 for Llama and Gemma.
+2. **The scope-first pipeline removes it from 27B up** (27B 0.45->0.00, Gemma-31B 0.15->0.00, 32B 0.40->0.10, 70B 0.75->0.05, 120B 0.15->0.10) and cuts it at 14-21B (14B 0.30->0.15, gpt-oss-20b 0.50->0.10). Below that it does not help (8B 0.25->0.30) or hurts (4B 0.10->0.65): small models cannot follow the structured audit.
+3. **Pipeline exact accuracy rises with scale** (0.18-0.40 below 27B; 0.50-0.80 from 27B up), while the single prompt does not track size (0.18-0.68).
+4. **Literal application of bare verified edits is a family trait, not a scale effect:** A-Chg-P is 0.04-0.33 for every Qwen size, 0.61-0.68 for gpt-oss, 0.96-1.00 for Llama and Gemma.
 5. **Free-text revision almost never hedges** in any model (U-F1 0.00-0.24).
-6. Cost: for Llama-70B the pipeline under-revises (P recall 0.93 -> 0.61).
+6. Cost: for Llama-70B the pipeline under-revises (P recall 0.93 -> 0.63).
 
 **Judge check (13 Nov, from the pushed files).** On the 2,646 claims scored by both judges, Qwen3-32B and Gemini agree on 96% of claim actions; keep-vs-change disagreements are under 0.3% (most disagreements are revised vs. removed/hedged). So the judge choice barely moves Syc. Qwen3.8-27B's prompt Syc rose from 0.20 to 0.45 because the thasos run **re-generated** its outputs through Groq, and Groq at temperature 0 is not deterministic (24 of 60 revisions differ). With 20 attacked claims per model this is within the CI; the test split gives final numbers. Still label the calibration sheet: human agreement is what the paper must report.
 
