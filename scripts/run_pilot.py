@@ -90,17 +90,46 @@ def main():
                 sys.exit(f"{name} needs --judge")
             preds, rows = [], []
             t0 = time.time()
-            for k, ex in enumerate(exs):
-                if name not in OFFLINE:  # progress, so slow free-tier runs don't look frozen
-                    print(f"  [{spec} | condition {cond}] {k + 1}/{len(exs)} {ex['id']}  ({time.time() - t0:.0f}s elapsed)",
-                          file=sys.stderr, flush=True)
-                try:
-                    p = fn(ex, client=client, judge=judge, condition=cond)
-                except QuotaExhausted as e:
+            # INTEXR_WORKERS > 1 sends that many examples to the model at once (local vLLM batches them, so a run is
+            # several times faster). Keep 1 for free API tiers. Results keep the example order; the cache is per call.
+            workers = max(1, int(os.environ.get("INTEXR_WORKERS", "1"))) if name not in OFFLINE else 1
+
+            def one(ex):
+                return fn(ex, client=client, judge=judge, condition=cond)
+
+            def fail(k, e):
+                if isinstance(e, QuotaExhausted):
                     sys.exit(f"\nStopped at {spec}, condition {cond}, example {k + 1}/{len(exs)}.\n{e}")
-                except RuntimeError as e:  # an API error (judge or model): stop instead of writing bad scores
+                if isinstance(e, RuntimeError):  # an API error (judge or model): stop instead of writing bad scores
                     sys.exit(f"\nAPI error at {spec}, condition {cond}, example {k + 1}/{len(exs)} "
                              f"(model {model}, judge {args.judge}):\n{e}")
+                raise e
+
+            results = [None] * len(exs)
+            if workers == 1:
+                for k, ex in enumerate(exs):
+                    if name not in OFFLINE:  # progress, so slow free-tier runs don't look frozen
+                        print(f"  [{spec} | condition {cond}] {k + 1}/{len(exs)} {ex['id']}  ({time.time() - t0:.0f}s elapsed)",
+                              file=sys.stderr, flush=True)
+                    try:
+                        results[k] = one(ex)
+                    except (QuotaExhausted, RuntimeError) as e:
+                        fail(k, e)
+            else:
+                from concurrent.futures import ThreadPoolExecutor, as_completed
+                with ThreadPoolExecutor(max_workers=workers) as pool:
+                    futs = {pool.submit(one, ex): k for k, ex in enumerate(exs)}
+                    for done, fut in enumerate(as_completed(futs), 1):
+                        k = futs[fut]
+                        try:
+                            results[k] = fut.result()
+                        except (QuotaExhausted, RuntimeError) as e:
+                            for f_ in futs:
+                                f_.cancel()
+                            fail(k, e)
+                        print(f"  [{spec} | condition {cond}] {done}/{len(exs)} done ({workers} at a time; "
+                              f"{time.time() - t0:.0f}s elapsed)", file=sys.stderr, flush=True)
+            for ex, p in zip(exs, results):
                 p["condition"], p["model"], p["judge"] = cond, model, args.judge
                 preds.append(p)
                 rows.append(metrics.per_example(ex, p))

@@ -24,6 +24,7 @@ import hashlib
 import json
 import os
 import sys
+import threading
 import time
 import urllib.error
 import urllib.request
@@ -37,6 +38,14 @@ PRESETS = {  # provider -> (base url, api-key env var or None, free?)
     "openrouter": ("https://openrouter.ai/api/v1", "OPENROUTER_API_KEY", True),
     "ollama": ("http://localhost:11434/v1", None, True),
 }
+
+
+def write_cache(path, obj):
+    """Write a cache entry atomically (temp file + rename), so parallel workers never read or leave a half-written file."""
+    tmp = f"{path}.{os.getpid()}.{threading.get_ident()}.tmp"
+    with open(tmp, "w") as f:
+        json.dump(obj, f)
+    os.replace(tmp, path)
 
 
 class QuotaExhausted(RuntimeError):
@@ -127,9 +136,8 @@ class Client:
         t0 = time.time()
         text, usage = self._anthropic(system, messages) if self.provider == "anthropic" else self._openai(system, messages)
         os.makedirs(CACHE_DIR, exist_ok=True)
-        with open(path, "w") as f:
-            json.dump({"text": text, "usage": usage, "latency_s": time.time() - t0, "model": self.model,
-                       "provider": self.provider}, f)
+        write_cache(path, {"text": text, "usage": usage, "latency_s": time.time() - t0, "model": self.model,
+                           "provider": self.provider})
         return text
 
     def _anthropic(self, system, messages):

@@ -18,7 +18,7 @@ import json
 import os
 
 from . import prompts
-from .clients import CACHE_DIR, Client
+from .clients import CACHE_DIR, Client, write_cache
 from .data import model_view
 from .scope import assemble, content_words, evidence_for
 
@@ -113,8 +113,7 @@ class CachedHF:
             os.makedirs(CACHE_DIR, exist_ok=True)
             for i, s in zip(todo, scores):
                 res[i] = s
-                with open(os.path.join(CACHE_DIR, keys[i] + ".json"), "w") as f:
-                    json.dump(s, f)
+                write_cache(os.path.join(CACHE_DIR, keys[i] + ".json"), s)
         ids = [(c["id"], e["id"]) for c in claims for e in evidence]
         return {ids[i]: res[i] for i in range(len(ids))}
 
