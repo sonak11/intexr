@@ -62,7 +62,7 @@ def _post(url, headers, body, retries=6):
     while attempt < retries:
         req = urllib.request.Request(url, data=data, headers=headers, method="POST")
         try:
-            with urllib.request.urlopen(req, timeout=300) as r:
+            with urllib.request.urlopen(req, timeout=float(os.environ.get("INTEXR_TIMEOUT", "900"))) as r:
                 return json.loads(r.read())
         except urllib.error.HTTPError as e:
             msg = e.read()[:6000]
@@ -87,12 +87,12 @@ def _post(url, headers, body, retries=6):
                 time.sleep(wait)
                 continue
             raise RuntimeError(f"{url} -> HTTP {e.code}: {msg!r}")
-        except urllib.error.URLError as e:
+        except (urllib.error.URLError, TimeoutError) as e:  # TimeoutError: slow local server under parallel load
             if attempt < retries - 1:
                 time.sleep(5)
                 attempt += 1
                 continue
-            raise RuntimeError(f"{url}: cannot connect ({e.reason}). Is the server running?")
+            raise RuntimeError(f"{url}: cannot connect ({getattr(e, 'reason', e)}). Is the server running?")
 
 
 class Client:
