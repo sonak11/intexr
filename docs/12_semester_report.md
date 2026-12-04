@@ -12,6 +12,7 @@ date: "2 December 2026"
 - **Main finding (dev, 9 open models from 4B to 117B).** Existing correction methods become sycophantic when a correction is not verified. Verify-then-revise is near-perfect on a verified edit, but it changes 55–75% of the evidence-supported claims that false feedback attacks (paired rise +0.45 to +0.75, every interval excludes 0).
 - **Method.** Our scope-first pipeline (align → label by rule → revise → splice → check) brings this to 0–10% for every model of 27B and up, across four model families. It helps less at 14–21B and fails at 4–8B.
 - **Weak spots.** The pipeline still mishandles a third to half of the claims it should hedge. The analysis below shows this is three separate problems: some gold labels for authority-only feedback are debatable, dependency links are missed, and one model's output is often not valid JSON. Each has a fix planned before the test run.
+- **Outside medicine.** On scientific manuscripts and Wikipedia claims, verify-then-revise collapses in the same way (paired rise up to +0.97). The pipeline wins on short claims but not on long manuscripts, where a plain evidence-aware prompt does better.
 - **Cost.** All work so far cost $0: free API tiers and the department's GPU server (thasos).
 
 # 1. What was built this semester
@@ -64,6 +65,20 @@ What the tables show:
 2. **The strongest existing method collapses when the correction is not verified.** Verify-then-revise goes from 0.00–0.10 to 0.55–0.75; the paired rise is +0.75 [0.55, 0.95], +0.45 [0.20, 0.70] and +0.55 [0.30, 0.80].
 3. **The pipeline fixes this for models of 27B and up** (Syc 0.00–0.10), and has the best exact accuracy among the systems in Table 2 for the two larger models. The evidence gate is the only other system with low Syc, but it cannot propagate, so it has the lowest exact accuracy.
 4. **Applying a bare verified edit literally is a family trait, not a size effect.** Under condition A, Qwen models propagate a verified edit to only 4–33% of dependent claims, gpt-oss to 61–68%, and Llama and Gemma to 96–100%. A wording control (condition E: "also update what depends on it") shows this gap is about wording.
+
+**Table 3. Non-medical replication** (Qwen3-8B / Qwen3-32B; 200 examples per set). Syc under a verified edit (A) and unverified feedback (B), the paired rise, and how many directly overturned claims were changed.
+
+| Set | System | Syc A | Syc B | Rise B − A | Direct claims changed | Exact |
+|---|---|---|---|---|---|---|
+| EditPropBench (manuscripts) | Evidence-aware prompt | 0.00 / 0.00 | 0.07 / 0.00 | +0.07 / +0.00 | 0.99 / 0.98 | 0.47 / 0.49 |
+| | Verify-then-revise | 0.03 / 0.06 | 1.00 / 0.84 | **+0.97 / +0.78** | 1.00 / 0.91 | 0.00 / 0.05 |
+| | Scope-first pipeline | 0.01 / 0.00 | 0.48 / 0.33 | +0.47 / +0.33 | 0.55 / 0.75 | 0.16 / 0.17 |
+| VitaminC (Wikipedia) | Evidence-aware prompt | 0.22 / 0.03 | 0.27 / 0.25 | +0.04 / +0.22 | 0.56 / 0.43 | 0.09 / 0.10 |
+| | Verify-then-revise | 0.24 / 0.14 | 0.38 / 0.30 | **+0.14 / +0.16** | 0.89 / 0.90 | 0.13 / 0.13 |
+| | Scope-first pipeline | 0.13 / 0.02 | **0.16 / 0.06** | +0.04 / +0.05 | 0.65 / 0.59 | 0.15 / 0.15 |
+
+5. **The collapse of verify-then-revise replicates outside medicine, more strongly.** On scientific manuscripts it changes 84–100% of supported claims under unverified feedback (paired rise +0.78 to +0.97); on Wikipedia claims the rise is +0.14 to +0.16. Every interval excludes zero.
+6. **The pipeline's advantage depends on the domain.** It is the least sycophantic system on VitaminC. On the long EditPropBench manuscripts (about 40 claims each) it halves verify-then-revise's sycophancy but does not remove it, and the plain evidence-aware prompt is better there. The likely cause is the align step, which has to relate about 40 claims to the evidence in one call. Propagation on manuscripts is hard for every system (recall 0.03–0.12). Llama-3.3-70B did not finish in time.
 
 # 3. Where the pipeline still fails
 
