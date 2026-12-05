@@ -119,12 +119,12 @@ Four separate causes:
 | Second annotator vs. gold, feedback verdict | κ 0.94 | 24 examples |
 | Exact dependency sets | 0.60 | 113 claims |
 | Local judge vs. Gemini judge, claim actions | 0.96 | 2,646 claims |
-| Judge vs. first author (calibration, target κ ≥ 0.75) | pending | 120 pairs, sheet ready |
+| Judge vs. first author (calibration, target κ ≥ 0.75) | κ 0.91 (agreement 0.95); local judge κ 0.96 | 120 pairs; 54 with unchanged text |
 
 # 5. Before the test run (protocol freeze planned for 18 December)
 
 1. **Clinical review** of the authored items, including the authority-only cases and dependency links flagged in Section 3. Cases judged wrong are fixed or dropped without looking at any test result.
-2. **Judge calibration:** the first author labels the 120-pair sheet (target κ ≥ 0.75; otherwise switch judge and re-score from the cache).
+2. **Judge calibration: done** (κ 0.91; 0.96 for the local judge).
 3. **Guide v1:** add the D/P rule and the dependency rule for monitoring items.
 4. **Tolerant JSON parsing** in the pipeline; re-run dev only.
 5. **Freeze** `docs/10_frozen_protocol.md` and tag `protocol-v1`.

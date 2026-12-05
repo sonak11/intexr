@@ -1,6 +1,14 @@
 # IntExR — Session Handoff (written 22 Oct 2026; updated 23 Oct 2026)
 
 
+
+## UPDATE 5 Dec (semester complete). Read this first.
+- **Protocol frozen** (`docs/10_frozen_protocol.md`, git tag `protocol-v1`). Changes from here are listed under its Deviations.
+- **Judge calibration done:** κ 0.91 (120 pairs, judge at sampling), κ 0.96 for the fixed local judge (54 pairs with unchanged text).
+- **Non-medical replication done** for Qwen3-8B / Qwen3-32B: verify-then-revise collapse replicates (+0.78 to +0.97 on EditPropBench-IX, +0.14 to +0.16 on VitaminC-IX); the pipeline wins on VitaminC but not on long EditPropBench manuscripts (the evidence prompt is better there). Llama-70B partial.
+- **Dev results** re-run after the clinical review; Qwen3.8-27B single-prompt scope-first keeps the earlier run (Groq degenerate output).
+- **Next (spring):** run the 134-case test split per the protocol (thasos, `INTEXR_WORKERS=8`), Paper 1 target TACL, optional Llama-70B replication (`ONLY="llama-3.3-70b" INTEXR_WORKERS=4 bash scripts/run_external.sh`).
+
 ## UPDATE 23 Nov (end of semester). Read this first.
 - **Results:** 9 open models on dev, all systems on 3 models, scale table and paper updated. Dashboard and Word tables: `scripts/export_results.py`. Semester report: `docs/12_semester_report.md/.docx`.
 - **Clinical review:** Dr. Pradhan reviewed the 5 OB/GYN dev cases (`docs/13_clinical_review.md`); her fixes are applied, 2 questions are open with her. Her comments became 6 authoring rules (`docs/04`, end); the 4 structural ones were applied to all 154 cases (no further changes needed). No other reviewers are lined up, so the paper presents MedScope as clinically realistic text with expert-written errors, not a clinically validated resource.

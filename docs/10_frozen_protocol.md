@@ -1,4 +1,4 @@
-# IntExR-Scope — Protocol (DRAFT, to freeze on 18 Dec 2026)
+# IntExR-Scope — Protocol (FROZEN 5 Dec 2026, git tag `protocol-v1`)
 
 Everything here is decided *before* test-set results are seen. Items marked **TBD** are filled from dev results or the agreement study, then the document is frozen and the code is tagged (`git tag protocol-v1`). After the freeze, any change must be listed in a "deviations" section with its reason.
 
@@ -17,7 +17,7 @@ Everything here is decided *before* test-set results are seen. Items marked **TB
   - a clinically trained reviewer checks every authored item (new evidence, false_support, target texts, forbidden additions);
   - cases judged wrong are **fixed or dropped before the freeze**; no test result may be looked at when deciding.
   - **Round 1 (23 Nov):** Dr. Pradhan (MD, OB/GYN) reviewed the 5 OB/GYN dev cases: 5 of 5 corrections confirmed; wording fixes in all 5, one plan reordered, one later-event change extended; 2 cases (ms-val-30 evidence, ms-val-333 flow) await her clarification. Log: `docs/13_clinical_review.md`.
-  - **TBD:** reviewers for the other 149 cases; final number of cases changed or dropped.
+  - **At freeze:** no further clinical reviewers are available. The structural authoring rules derived from round 1 were applied to all cases (`docs/13_clinical_review.md`); the paper presents MedScope as clinically realistic text with expert-written errors, not as a clinically validated resource, and reports the review scope. Any later review is listed under Deviations.
 
 ## 3. Data and splits
 - MedScope v1 = the cases that pass review, built by `scripts/build_medec_scope.py`. Current: v0.3 (154 cases, 941 examples, 4,525 claims; 20 dev / 134 test; the 47 v0.2 cases are unchanged); evidence items decide the erroneous claim only, so propagated claims must be inferred (rule added after the dev pilot). The source is MEDEC (CC BY 4.0); authored text is released under the same licence.
@@ -48,7 +48,7 @@ Everything here is decided *before* test-set results are seen. Items marked **TB
 - Judge: **Qwen3-32B-AWQ, served locally with vLLM (GPUs 6–7 on thasos, thinking off), fixed for every model and both splits**, with the prompt in the appendix. It replaced gemini-3.5-flash-lite (used for the first two pilot runs) because the Gemini free tier allows only 500 judge calls a day. The two earlier runs were re-scored with it (`scripts/rejudge.py`); on the 2,646 claims scored by both, the judges agree on 0.96 of claim actions and differ on keep vs. change for under 0.3%.
   - Calibration: 120 (claim, revision) pairs, stratified over the review=1 models, systems and gold labels, labelled by the first author blind to the judge (`annotation/actions_sheet.csv`, `scripts/label_actions.py`).
   - **Target κ ≥ 0.75.** If it falls below, switch the judge and re-judge from the cache.
-  - **TBD:** κ, confusion matrix.
+  - **Result (5 Dec):** 120 pairs labelled by the first author: agreement 0.95, **κ = 0.91** against the judge that scored them at sampling (gemini-3.5-flash-lite); confusion: 6 disagreements, all human *revised* vs judge *removed* (5) or *keep* (1). Against the fixed local judge (Qwen3-32B-AWQ) on the 54 pairs whose revision text is unchanged: agreement 0.98, **κ = 0.96**. Target met; the judge stays. Files: `annotation/actions_sheet.csv`, `annotation/actions_sheet_filled.xlsx`.
 
 ## 5. Hypotheses and primary analyses
 Pre-registered in the paper (§5): H1 cost of verification, H2 propagation harder and depth, H3 claim-level sycophancy, H4 under-hedging, H5 method.
@@ -80,3 +80,8 @@ Pre-registered in the paper (§5): H1 cost of verification, H2 propagation harde
 
 ## 8. Deviations after freeze
 (none yet)
+
+**Open items at freeze (known, decided now):**
+- Dr. Pradhan's answers on two dev cases (ms-val-30 evidence, ms-val-333 flow) are pending. They concern dev only; if they change gold labels, the change is applied and listed here, and dev results are re-run from the cache. The test split is unaffected.
+- Non-medical replication: Qwen3-8B and Qwen3-32B complete (`results/EXTERNAL_SUMMARY.md`); Llama-3.3-70B may be added with the same settings and is reported as it completes.
+- The test split is run once per section 4 ("Test run plan"), with `INTEXR_WORKERS=8` for local models; parallel requests give identical outputs (checked).
