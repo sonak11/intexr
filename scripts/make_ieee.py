@@ -19,14 +19,15 @@ def read(name):
 
 
 s = read("main.tex")
+s = re.sub(r"\\iftaclpubformat\n(.*?)\n\\else\n.*?\n\\fi\n", lambda m: m.group(1) + "\n", s, count=1, flags=re.S)  # real author block
 rep = [
     ("\\documentclass[11pt]{article}", "\\documentclass[conference]{IEEEtran}"),
-    ("\\usepackage[review]{acl}\n", "\\usepackage{cite}\n\\usepackage{url}\n"),
+    ("\\usepackage{tacl2021v1}\n", "\\usepackage{cite}\n\\usepackage{url}\n"),
     ("\\usepackage{times}\n", ""),
     ("\\usepackage{latexsym}\n", ""),
     ("\\citet{ma2026selectivity}", "Ma et al.~\\cite{ma2026selectivity}"),
     ("\\citet{katsuno1991update}", "Katsuno and Mendelzon~\\cite{katsuno1991update}"),
-    ("\\bibliography{refs}", "\\bibliographystyle{IEEEtran}\n\\bibliography{refs}"),
+    ("\\bibliographystyle{acl_natbib}\n", "\\bibliographystyle{IEEEtran}\n"),
     ("\\appendix\n", "\\appendices\n"),
     ("\\input{generated/example}", read("generated/example.tex").strip()),
     ("\\input{generated/prompts}", read("generated/prompts.tex").strip()),
